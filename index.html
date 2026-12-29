@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07152b">
+  <meta name="description" content="Oasis of Love Community Church, Asumbi welcomes you to 2027 — A Year of New Beginnings.">
+  <title>Oasis of Love Community Church | Welcome 2027</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Keeps the existing church.jpg background and logo.jpg branding. */
+    .background { background-image: linear-gradient(rgba(3,12,28,.72),rgba(3,12,28,.82)),url('church.jpg'); background-position:center; background-size:cover; background-repeat:no-repeat; }
+    .church-brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; }
+    .church-brand img { width:66px; height:66px; object-fit:contain; border-radius:12px; }
+    .church-brand span { display:flex; flex-direction:column; line-height:1.35; }
+    .church-brand strong { font-size:clamp(.78rem,2vw,1rem); }
+    .church-brand small { font-size:.7rem; opacity:.85; }
+    .church-banner { width:min(100%,760px); max-height:190px; object-fit:contain; margin:0 auto 18px; display:block; }
+    .new-year-cta { display:inline-block; margin:18px auto 0; padding:13px 22px; border:0; border-radius:30px; background:linear-gradient(135deg,#f7c75b,#fff0b0); color:#17223b; font-weight:800; cursor:pointer; box-shadow:0 8px 25px #0004; }
+    .celebration-message { display:none; text-align:center; }
+    .celebration-message h2 { font-size:clamp(2rem,7vw,4.5rem); }
+    .greeting-card input,.greeting-card select,.greeting-card textarea { width:100%; box-sizing:border-box; }
+    .greeting-card textarea { min-height:100px; resize:vertical; }
+    [hidden] { display:none !important; }
+    @media(max-width:600px){.church-brand img{width:50px;height:50px}.church-brand small{font-size:.62rem}.church-banner{max-height:130px}}
+  </style>
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div>
+  </div>
+
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <header class="navbar">
+    <a href="#home" class="church-brand" aria-label="Oasis of Love Community Church home">
+      <img src="logo.jpg" alt="Oasis of Love Community Church logo">
+      <span><strong>OASIS OF LOVE</strong><small>COMMUNITY CHURCH · ASUMBI</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#greetings">Send a Wish</a>
+      <a href="#celebrate">Celebrate</a>
+      <a href="#community">Community Wishes</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <img class="church-banner" src="logo.jpg" alt="Oasis of Love Community Church">
+      <div class="live-badge"><span class="live-dot"></span> THE COUNTDOWN IS LIVE</div>
+      <p class="small-heading">ENDTIME REVIVAL MINISTRY</p>
+      <h1>WELCOME TO <span class="year-text">2027</span></h1>
+      <p class="hero-description">A YEAR OF NEW BEGINNINGS<br>New dreams. New opportunities. New beginnings. Let's make every moment count.</p>
+      <p class="section-description">Oasis of Love Community Church, Asumbi</p>
+      <p><strong>“Behold, I am doing a new thing!” — Isaiah 43:19</strong></p>
+    </section>
+
+    <section class="countdown-section" aria-label="Countdown to 2027">
+      <div class="countdown" id="countdown">
+        <div class="time-card"><div class="number" id="days">000</div><div class="unit">DAYS</div></div>
+        <div class="time-card"><div class="number" id="hours">00</div><div class="unit">HOURS</div></div>
+        <div class="time-card"><div class="number" id="minutes">00</div><div class="unit">MINUTES</div></div>
+        <div class="time-card"><div class="number" id="seconds">00</div><div class="unit">SECONDS</div></div>
+      </div>
+      <div class="celebration-message" id="celebrationMessage">
+        <div class="celebration-emoji">🎆🎉</div>
+        <h2>HAPPY NEW YEAR 2027!</h2>
+        <p>A Year of New Beginnings</p>
+        <p>May the Lord fill your year with grace, peace, joy, favour and new opportunities.</p>
+        <p><strong>Isaiah 43:19</strong></p>
+        <button class="new-year-cta" id="celebrateNowBtn" type="button">🎊 Celebrate 2027</button>
+      </div>
+      <div class="progress-container">
+        <div class="progress-heading"><span>OUR JOURNEY TO 2027</span><span id="progressPercent">0%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="clock-container"><span>KENYA TIME</span><div id="kenyaClock">00:00:00</div><small>EAST AFRICAN TIME (UTC+3)</small></div>
+    </section>
+
+    <section class="action-buttons" id="celebrate">
+      <button class="action-btn gold-btn" id="launchBtn" type="button">🎆 Launch Fireworks</button>
+      <button class="action-btn" id="confettiBtn" type="button">🎊 Confetti</button>
+      <button class="action-btn" id="musicBtn" type="button">▶ Play Music</button>
+      <button class="action-btn" id="fullscreenBtn" type="button">⛶ Full Screen</button>
+      <button class="action-btn" id="shareBtn" type="button">↗ Share</button>
+    </section>
+
+    <section class="greeting-section" id="greetings">
+      <div class="section-label">MAKE IT PERSONAL</div>
+      <h2>Send a New Year Wish</h2>
+      <p class="section-description">Create your own personalized 2027 greeting and share happiness with friends and family.</p>
+      <div class="greeting-card">
+        <label for="visitorName">Your name</label>
+        <input type="text" id="visitorName" maxlength="40" placeholder="Enter your name..." autocomplete="name">
+        <label for="greetingType">Choose your message</label>
+        <select id="greetingType">
+          <option value="success">Success and achievement</option>
+          <option value="love">Love and happiness</option>
+          <option value="peace">Peace and blessings</option>
+          <option value="hope">Hope and new beginnings</option>
+          <option value="custom">My own message</option>
+        </select>
+        <textarea id="customMessage" maxlength="300" placeholder="Write your personal message..." hidden></textarea>
+        <button class="generate-btn" id="generateBtn" type="button">Generate My Greeting ✨</button>
+        <div class="generated-message" id="generatedMessage" hidden>
+          <div class="greeting-decoration">✦ ✧ ✦</div>
+          <h3 id="greetingTitle">Happy New Year 2027!</h3>
+          <p id="greetingText"></p>
+          <div class="greeting-signature" id="greetingSignature"></div>
+          <div class="greeting-actions">
+            <button id="copyGreetingBtn" type="button">Copy Greeting</button>
+            <button id="whatsappBtn" type="button">Share on WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wall-section" id="community">
+      <div class="section-label">SPREAD THE HAPPINESS</div>
+      <h2>Community Wishes</h2>
+      <p class="section-description">Your saved greetings appear here on this device.</p>
+      <div class="greeting-wall" id="greetingWall"><div class="empty-wall">✨ Your greeting wall is waiting for its first message.</div></div>
+      <button class="clear-btn" id="clearGreetingsBtn" type="button">Clear My Saved Greetings</button>
+    </section>
+
+    <section class="features-section">
+      <div class="section-label">A FRESH START</div>
+      <h2>Make 2027 Extraordinary</h2>
+      <div class="feature-grid">
+        <div class="feature-card"><div>🌟</div><h3>New Dreams</h3><p>Believe in possibilities and create new goals.</p></div>
+        <div class="feature-card"><div>❤️</div><h3>More Love</h3><p>Spread kindness, happiness and appreciation.</p></div>
+        <div class="feature-card"><div>🚀</div><h3>New Heights</h3><p>Take bold steps towards a successful future.</p></div>
+        <div class="feature-card"><div>🙏</div><h3>More Gratitude</h3><p>Appreciate every opportunity and every moment.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo">OASIS OF LOVE COMMUNITY CHURCH</div>
+    <p>Asumbi · Endtime Revival Ministry</p>
+    <p>Celebrating new beginnings, endless possibilities.</p>
+    <p class="copyright">© 2026 - 2027 | All Rights Reserved</p>
+    <p class="developer">Designed with ❤️ by <strong>Ken Sarowiwa</strong></p>
+  </footer>
+
+  <audio id="backgroundMusic" src="music.mp3" loop preload="none"></audio>
+  <script src="script.js"></script>
+  <script>
+    // Extra celebration button: uses the existing fireworks/confetti controls.
+    document.getElementById('celebrateNowBtn').addEventListener('click', function () {
+      document.getElementById('launchBtn').click();
+      document.getElementById('confettiBtn').click();
+    });
+  </script>
+</body>
+</html>
